@@ -16,3 +16,17 @@ httpx>=0.27.0
 # transformers>=4.40.0   # Helsinki-NLP/opus-mt-ja-en MarianMT model
 # sentencepiece>=0.1.99  # Tokenizer for MarianMT
 # torch>=2.0.0           # PyTorch backend (CPU or CUDA)
+
+# --- Optional: install for real-time audio transcription ---
+# faster-whisper>=1.0.3  # CTranslate2-based Whisper (STT engine)
+# sounddevice>=0.4.7     # Cross-platform audio capture (mic + loopback)
+# numpy>=1.24.0          # Required by sounddevice for audio buffers
+#
+# GPU acceleration (CUDA 11.8 — recommended for RTX 3050):
+# torch>=2.0.0 --index-url https://download.pytorch.org/whl/cu118
+#
+# Quick install (CPU-only):
+#   pip install faster-whisper sounddevice numpy
+# Quick install (GPU — CUDA 11.8):
+#   pip install faster-whisper sounddevice numpy
+#   pip install torch --index-url https://download.pytorch.org/whl/cu118

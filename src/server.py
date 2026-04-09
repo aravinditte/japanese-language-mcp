@@ -35,6 +35,13 @@ Tools exposed:
     - create_study_plan        : Personalized JLPT study plan
     - check_answer             : Quiz answer checker with explanation
 
+  Real-Time Audio Transcription (faster-whisper pipeline):
+    - transcribe_microphone    : Record from mic → STT → tokenizer → JLPT difficulty
+    - transcribe_audio_file    : Transcribe WAV/MP3/M4A → STT → tokenizer → JLPT difficulty
+    - transcribe_stream        : Chunked real-time streaming transcription (best for live meetings)
+    - list_audio_devices       : List all system audio input/output devices
+    - get_whisper_model_info   : Check installation status and GPU capabilities
+
 Transport: stdio (default) — compatible with Claude Desktop, Cursor, and any MCP host.
 """
 
@@ -45,17 +52,22 @@ from tools.grammar import register_grammar_tools
 from tools.dictionary import register_dictionary_tools
 from tools.translation import register_translation_tools
 from tools.jlpt import register_jlpt_tools
+from tools.audio_transcription import register_audio_transcription_tools
 
 # Initialize the MCP server
 mcp = FastMCP(
     name="japanese-language-tools",
     instructions=(
         "This server provides Japanese language processing tools for tokenization, "
-        "grammar analysis, dictionary lookup, translation, kana conversion, and JLPT study. "
+        "grammar analysis, dictionary lookup, translation, kana conversion, JLPT study, "
+        "and real-time audio transcription. "
         "All tools work with standard Japanese text (kanji, hiragana, katakana, or romaji). "
         "Some tools (lookup_word, translate_*, search_kanji) require an internet connection. "
-        "Tokenization with tokenize_japanese requires: pip install fugashi unidic-lite. "
-        "Romaji conversion with to_romaji requires: pip install pykakasi."
+        "Audio transcription tools require: pip install faster-whisper sounddevice numpy. "
+        "Tokenization requires: pip install fugashi unidic-lite. "
+        "Romaji conversion requires: pip install pykakasi. "
+        "Call get_whisper_model_info to check the installation status before using audio tools. "
+        "For RTX 3050 / 4 GB VRAM, use model_size='small' and device='cuda'."
     )
 )
 
@@ -65,6 +77,7 @@ register_grammar_tools(mcp)
 register_dictionary_tools(mcp)
 register_translation_tools(mcp)
 register_jlpt_tools(mcp)
+register_audio_transcription_tools(mcp)
 
 
 if __name__ == "__main__":
