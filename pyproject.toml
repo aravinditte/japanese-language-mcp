@@ -1,0 +1,60 @@
+[project]
+name = "japanese-language-mcp"
+version = "1.0.0"
+description = "A production-grade MCP server exposing Japanese language tools — tokenization, grammar, dictionary, translation, and JLPT study."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Aravind", email = "aravinditte0121@gmail.com" }
+]
+keywords = ["mcp", "japanese", "nlp", "jlpt", "language-tools", "model-context-protocol"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+dependencies = [
+    "mcp[cli]>=1.6.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+tokenizer = [
+    "fugashi>=1.3.0",
+    "unidic-lite>=1.0.8",
+]
+romaji = [
+    "pykakasi>=2.2.1",
+]
+offline-translation = [
+    "transformers>=4.40.0",
+    "sentencepiece>=0.1.99",
+    "torch>=2.0.0",
+]
+all = [
+    "fugashi>=1.3.0",
+    "unidic-lite>=1.0.8",
+    "pykakasi>=2.2.1",
+]
+
+[project.scripts]
+japanese-language-mcp = "server:main"
+
+[project.urls]
+Homepage = "https://github.com/aravinditte/japanese-language-mcp"
+Repository = "https://github.com/aravinditte/japanese-language-mcp"
+Issues = "https://github.com/aravinditte/japanese-language-mcp/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src"]
